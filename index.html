@@ -533,6 +533,16 @@
           <p>The screen-reading agent now stops after repeating the same action five times. A simple "open"
             request it has to search for gets 6 steps instead of 30. This cuts runs that used to take about
             15 minutes. The individual steps are still slow without a graphics card.</p></div>
+        <div class="card"><h3>Notices when a click worked, and remembers it</h3>
+          <p>On 28 November E.L.I was asked to click "Create New" in Primavera P6. The click worked and P6 opened
+            its new-project wizard, but E.L.I only checked the window it had clicked. It clicked a second time,
+            reported a failure, and spent over two minutes trying again until it was stopped.</p>
+          <p>E.L.I now watches the whole screen after each action, including new dialogs and windows that come to
+            the front. It saves what each click did straight away, so the next time it waits for that window
+            instead of clicking twice. When a job seems to have failed, E.L.I looks at the screen again before
+            trying anything slower. The same request in P6 then finished in about 7 seconds on the first click.
+            <strong>So far this has been tested on that one P6 task and on a test window.</strong> Correcting a
+            wrong "failed" result has only been shown on the test window.</p></div>
         <div class="card"><h3>Ready for a real business job, once people sign</h3>
           <p>The first business job, a weekly review of a portfolio's exceptions, has a written specification
             and a step-by-step sign-off pack. What is left needs people: a manager's signature, four Mondays
