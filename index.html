@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E.L.I Virtual CoWorker | Influence IPM LLC</title>
 <meta name="description" content="E.L.I is a private AI coworker that does desk work in all native desktop applications. It runs on local LLMs on your own PC: no cloud, no internet and no graphics card needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Ctext x='16' y='22' font-family='Segoe UI,Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3EELI%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #ffffff; --fg: #1b1f24; --muted: #57606a; --line: #d8dee4;
@@ -77,13 +78,69 @@
   footer a { color: var(--muted); }
   main a { color: var(--accent); }
   .brand, nav { white-space: nowrap; }
-  @media (max-width: 780px) { nav { display: none; } }
+  /* Hero: readiness at a glance + optional recording slot */
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 24px; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+  .hero-facts li { display: flex; align-items: center; gap: 8px; }
+  .hero-facts strong { color: var(--fg); font-size: 17px; }
+  .hero-facts .meter { width: 90px; display: inline-block; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .hero-cta .btn.ghost { margin-left: 0; }
+  .hero-video { margin: 32px 0 0; max-width: 760px; }
+  .hero-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--line); background: var(--card); display: block; }
+  .hero-video figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  /* Wide tables scroll inside their own box, never the page */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  /* Long sections fold away */
+  details.fold { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; }
+  details.fold > summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--accent); }
+  details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  details.fold > :last-child { margin-bottom: 20px; }
+  /* Buyer questions */
+  .faq details { border-top: 1px solid var(--line); padding: 4px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  .faq details p { margin: 0 0 12px; color: var(--muted); }
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+  .plan { display: flex; flex-direction: column; }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .plan ul.plain { margin: 12px 0 16px; }
+  .plan .btn { margin-top: auto; text-align: center; }
+  .plan .tagline { margin-bottom: 4px; }
+  @media (max-width: 780px) { nav a { display: none; } nav a.nav-mobile { display: inline; } }
   @media (max-width: 640px) {
-    .hero h1 { font-size: 32px; } .hero p { font-size: 18px; }
-    nav { display: none; }
-    .btn.ghost { margin: 10px 0 0; }
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    .hero { padding-top: 40px; padding-bottom: 40px; }
+    .hero h1 { font-size: 30px; } .hero p { font-size: 17px; }
+    /* one primary call to action on a phone: the secondary becomes a plain link */
+    .hero-cta .btn { width: 100%; text-align: center; padding: 14px 22px; }
+    .hero-cta .btn.ghost { width: auto; background: none; border: 0; padding: 4px 0; text-decoration: underline; }
+    section { padding: 36px 0; }
+    h2 { font-size: 24px; }
+    .kpi-value { font-size: 26px; }
+    .kpi-label { min-height: 0; }
+    .kpi.trend .kpi-value { white-space: normal !important; }
+    /* gap table: stacked rows instead of columns */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    table.stack td { border: 0 !important; padding: 2px 0 !important; text-align: left !important; white-space: normal !important; }
+    table.stack td:nth-child(2) { color: var(--muted); }
   }
 </style>
+<!-- ANALYTICS (cookieless). See ANALYTICS.md. Nothing loads until siteId is replaced. -->
+<script>
+  window.ELI_ANALYTICS = {
+    // Plausible "site ID" = the domain you add in Plausible. REPLACE before publishing:
+    siteId: "REPLACE_WITH_PLAUSIBLE_SITE_ID",       // e.g. "eli-labz.github.io"
+    src: "https://plausible.io/js/script.js",        // or your self-hosted Plausible/Umami-compatible URL
+    // Optional session recording (OFF). Set a Microsoft Clarity project id to enable it;
+    // it then loads ONLY after the visitor clicks "Yes" on the consent banner, or for ?internal=1 traffic.
+    recordingClarityId: ""
+  };
+</script>
+<script defer src="assets/analytics.js"></script>
 </head>
 <body>
 
@@ -97,7 +154,7 @@
       <a href="#progress">Progress</a>
       <a href="#jobs">New</a>
       <a href="#prototype">In development</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing" class="nav-mobile">Pricing</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -109,8 +166,32 @@
     <h1>A private AI coworker that does desk work in the Windows apps you already use.</h1>
     <p>E.L.I works inside all native desktop applications and checks its own work. <strong>It runs on local
       LLMs on your own PC</strong>, so your files, screenshots and prompts stay yours.</p>
-    <a class="btn" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20pilot">Ask about a pilot</a>
-    <a class="btn ghost" href="#what">See what it does</a>
+    <ul class="hero-facts">
+      <li><span>Readiness score</span> <strong>70 of 100</strong>
+        <span class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"
+              aria-label="Readiness score: 70 of 100"><span style="width:70%"></span></span></li>
+      <li><span>Windows beta, for work you supervise</span></li>
+      <li><span>Plans from $19 a month, 30-day money-back guarantee</span></li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20pilot">Ask about a pilot</a>
+      <a class="btn ghost" href="#pricing">See plans and pricing</a>
+    </div>
+    <!-- HERO VIDEO SLOT: no real recording exists yet (checked 2 Dec 2026). Never stage one.
+         When a ~60 s screen recording of E.L.I doing ONE real desktop task exists, add these files
+         to this repo and uncomment the figure:
+           media/eli-task.mp4   (H.264, 1280x720, ~60 s, no audio needed, aim for under 6 MB)
+           media/eli-task.jpg   (poster: the first frame, 1280x720, under 120 KB)
+         Fill in the caption with the real task, date and outcome.
+    <figure class="hero-video">
+      <video controls muted playsinline preload="none" width="1280" height="720"
+             poster="media/eli-task.jpg" aria-describedby="hero-video-cap">
+        <source src="media/eli-task.mp4" type="video/mp4">
+      </video>
+      <figcaption id="hero-video-cap">Unedited recording, [DATE]: E.L.I [TASK] in [APP] on one Windows PC
+        without a graphics card. [OUTCOME, e.g. checked by reading the result back.]</figcaption>
+    </figure>
+    -->
   </div>
 
   <div class="wrap" style="padding-bottom:40px">
@@ -244,7 +325,7 @@
 
       <details class="bench-table">
         <summary>Show as a table</summary>
-        <table>
+        <div class="table-scroll"><table>
           <thead><tr><th>Measure</th><th>Result</th><th>Runs</th></tr></thead>
           <tbody>
             <tr><td>Live desktop actions completed</td><td>82%</td><td>929 of 1,130</td></tr>
@@ -259,7 +340,7 @@
             <tr><td>Live success rate, 11 to 17 November</td><td>66%</td><td>74 of 112</td></tr>
             <tr><td>Live success rate, 18 to 24 November</td><td>92%</td><td>366 of 398</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </details>
 
       <p class="bench-note">How these were measured: from E.L.I's own run logs on one development PC without a
@@ -283,6 +364,11 @@
         summary of the full assessment of 12 November 2026, which covers runs up to 10 November. Its verdict: E.L.I is a
         capable assistant for supervised work, and it is <strong>not yet a coworker you can leave
         unsupervised</strong>.</p>
+      <p>Its readiness score is now <strong>70 of 100</strong> (re-scored 28 November, from 49 at the first
+        assessment on 13 October). Reliability, speed and a signed-off business job are the 10 points still
+        between E.L.I and 80.</p>
+      <details class="fold">
+      <summary>How the score moved, 27 to 28 November</summary>
       <p>The latest edition is dated <strong>28 November 2026</strong> and carries the re-scores below. Since the full assessment it has added
         dated updates on our progress to 24 November (shown below under "Closing the gaps"). The latest update
         covers lessons E.L.I now proves on screen before keeping them, the training of its screen-reading model
@@ -312,8 +398,9 @@
         every hour while it is open, and tells you if one of them stops recording. We credited it only after
         seeing that check run inside E.L.I itself. The other seven areas are unchanged. Reliability, speed and
         the signed-off business job are the 10 points still between E.L.I and 80.</p>
+      </details>
 
-      <div class="kpis" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr))">
+      <div class="kpis" style="margin-top:24px;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr))">
         <div class="kpi">
           <div class="kpi-label">Readiness score as a reliable coworker</div>
           <div class="kpi-value">70 of 100</div>
@@ -379,6 +466,22 @@
         the five is closed yet.</strong> Four of them can only be closed by people, hardware or time, not by
         more code.</p>
 
+      <h3 class="bench-title">Where each gap stands</h3>
+      <div class="bench-table table-scroll">
+        <table class="stack">
+          <thead><tr><th>Gap</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Reliability on long jobs (target: well over 95%)</td><td>Improved, not closed</td></tr>
+            <tr><td>Speed of reading unfamiliar screens</td><td>Partly worked around</td></tr>
+            <tr><td>Evidence beyond one PC and one user</td><td>Not closed</td></tr>
+            <tr><td>Sign-off and a four-week trial on a first real job</td><td>Not closed</td></tr>
+            <tr><td>Stricter settings for shared and customer PCs</td><td>Ready, not yet used</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="fold">
+        <summary>What we built and tested, 18 to 28 November (20 updates)</summary>
       <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(380px, 100%), 1fr))">
         <div class="card"><h3>"Done" now means checked</h3>
           <p>E.L.I reports a job as done only when something other than E.L.I's own judgement confirmed it:
@@ -552,6 +655,8 @@
             started.</strong></p></div>
       </div>
 
+      </details>
+
       <h3 class="bench-title">Live results since 18 November</h3>
       <p class="bench-sub">Live jobs on one development PC, 18 to 24 November 2026 (377 jobs to 20 November, 22 more from 21 to 24 November).</p>
       <div class="kpis">
@@ -574,19 +679,6 @@
         </div>
       </div>
 
-      <details class="bench-table" open>
-        <summary>Where each gap stands</summary>
-        <table>
-          <thead><tr><th>Gap</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Reliability on long jobs (target: well over 95%)</td><td>Improved, not closed</td></tr>
-            <tr><td>Speed of reading unfamiliar screens</td><td>Partly worked around</td></tr>
-            <tr><td>Evidence beyond one PC and one user</td><td>Not closed</td></tr>
-            <tr><td>Sign-off and a four-week trial on a first real job</td><td>Not closed</td></tr>
-            <tr><td>Stricter settings for shared and customer PCs</td><td>Ready, not yet used</td></tr>
-          </tbody>
-        </table>
-      </details>
 
       <p class="bench-note">What is not done yet: most of these jobs were tests in one scheduling application
         on one test project, so they are not a fair sample of everyday work. No results have yet been labelled
@@ -685,45 +777,179 @@
     </div>
   </section>
 
+  <!-- BUYER QUESTIONS: answers use only facts already published on this page. Each block carries
+       data-interview-slot. After the interviews in BUYER-INTERVIEWS.md, replace or reorder these with the
+       questions buyers actually raised, and add a real quote (with permission) where marked. Never invent one. -->
+  <section id="questions">
+    <div class="wrap faq">
+      <h2>Questions buyers ask</h2>
+      <details data-q="price" data-interview-slot="price">
+        <summary>What does it cost?</summary>
+        <p>Personal is $19 a month and Pro is $49 a month. Task packs start at $199. Every subscription has a
+          30-day money-back guarantee. Pilots and Enterprise orders are by quote. All plans are under
+          <a href="#pricing">Plans and pricing</a> below.</p>
+        <!-- INTERVIEW QUOTE SLOT (price): add a real buyer's words here only with their permission. -->
+      </details>
+      <details data-q="speed" data-interview-slot="speed">
+        <summary>Is it too slow if each screen takes 38 to 68 seconds?</summary>
+        <p>That figure is the slow case. It is for a screen E.L.I has not seen before, on a PC without a
+          graphics card. Menu and ribbon commands in the two scheduling applications we mapped in advance run in
+          8 to 9 seconds. A Primavera P6 click E.L.I had learned took about 7 seconds. Another live request took
+          3 seconds. A graphics card is optional, but it makes screen reading much faster.</p>
+        <p>The best fit today is a recurring job you would otherwise do by hand while you get on with something
+          else. It is not a fit for a job where you wait on every click.</p>
+        <!-- INTERVIEW QUOTE SLOT (speed) -->
+      </details>
+      <details data-q="unsupervised" data-interview-slot="unsupervised">
+        <summary>It says "not yet a coworker you can leave unsupervised". What can I use it for today?</summary>
+        <p>Short desktop tasks you supervise. You choose how much it does on its own. It asks before anything
+          irreversible, such as sending, submitting, deleting or paying. A Stop button (or Ctrl+Alt+Esc) halts
+          any job, and every action goes into a tamper-evident log. It reports a job as done only when
+          something other than its own judgement confirmed the result. In our live runs from 18 to
+          24 November, 80% of jobs were done and independently verified (320 of 399). Most of those were tests
+          in one application.</p>
+        <p>We say "not yet unsupervised" because reliability on long jobs and a signed-off business job are
+          still open. Measuring those on your own work is what the pilot is for.</p>
+        <!-- INTERVIEW QUOTE SLOT (unsupervised) -->
+      </details>
+      <details data-q="outcome" data-interview-slot="outcome">
+        <summary>What result will I actually get?</summary>
+        <p>We do not have a customer outcome to show yet, and we will not invent one. No real business job has
+          yet been defined, baselined and evaluated. The first one, a weekly review of a portfolio's
+          exceptions, has a written specification but has not been signed off or started.</p>
+        <p>A pilot gives you your own number. We take one of your recurring jobs, measure your manual baseline,
+          run E.L.I side by side with it, then run it supervised, and report time and accuracy against that
+          baseline.</p>
+        <!-- INTERVIEW QUOTE SLOT (outcome): replace with the first signed pilot's measured result when it exists. -->
+      </details>
+      <p style="margin-top:20px"><a class="btn" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20pilot">Ask about a pilot</a></p>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Plans and pricing</h2>
-      <p class="apps">Prices in US dollars, excluding sales tax. A seat is one named user, on up to two PCs.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Trial</h3>
-          <div class="kpi-value">Free</div>
-          <p>14 days, the full product on one PC, for evaluation.</p>
+      <!-- Prices, plan names and wording mirror the commercial domain https://eli-labz.com/eli#pricing and
+           https://eli-labz.com/digital-labor#pricing (checked 2 Dec 2026). Buttons go to those sections, where the
+           existing Paddle checkout opens (eli_personal_monthly, eli_pro_monthly, labor_starter_100, labor_growth_500,
+           labor_scale_2000). Change prices there first, then here. No separate payment flow lives on this page. -->
+      <h3 class="bench-title">E.L.I for Windows</h3>
+      <p class="bench-sub">Prices in USD. Cancel anytime. 30-day money-back guarantee.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Pilot (Beta)</h3>
+          <div class="kpi-value">Pilot</div>
+          <p class="tagline">Join the 90-day supervised pilot on one recurring weekly job.</p>
+          <ul class="plain">
+            <li>Full Windows beta</li>
+            <li>One recurring job, supervised</li>
+            <li>Direct feedback line to the builder</li>
+          </ul>
+          <a class="btn" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20pilot" data-tier="pilot" data-action="pilot">Ask about the pilot</a>
         </div>
-        <div class="card">
+        <div class="card plan featured">
           <h3>Personal</h3>
-          <div class="kpi-value">$12<span class="arrow"> / month</span></div>
-          <p>Or $120 a year. Home and non-commercial use.</p>
+          <div class="kpi-value">$19<span class="arrow"> / month</span></div>
+          <p class="tagline">A private AI coworker for one Windows PC.</p>
+          <ul class="plain">
+            <li>1 PC</li>
+            <li>Works in your desktop apps and browser</li>
+            <li>Checks its own work and undoes mistakes</li>
+            <li>Up to 20 saved routines</li>
+            <li>Local AI, no telemetry, works offline</li>
+          </ul>
+          <a class="btn" href="https://eli-labz.com/eli#pricing" data-tier="personal" data-action="subscribe">Get Personal</a>
         </div>
-        <div class="card">
-          <h3>Professional</h3>
-          <div class="kpi-value">$39<span class="arrow"> / month</span></div>
-          <p>Or $390 a year. Commercial use, every desktop skill (Excel, Word, Microsoft Project, Primavera P6), email support.</p>
+        <div class="card plan">
+          <h3>Pro</h3>
+          <div class="kpi-value">$49<span class="arrow"> / month</span></div>
+          <p class="tagline">For freelancers and power users who run E.L.I every day.</p>
+          <ul class="plain">
+            <li>Up to 3 PCs</li>
+            <li>Unlimited saved routines</li>
+            <li>Multi-step jobs and scheduled digests</li>
+            <li>Optional cloud models with your own account</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn" href="https://eli-labz.com/eli#pricing" data-tier="pro" data-action="subscribe">Get Pro</a>
         </div>
-        <div class="card">
+      </div>
+      <p class="bench-note">Get Personal and Get Pro open the secure checkout on eli-labz.com. Payments are handled
+        by our reseller Paddle. After you subscribe, your installer link and license arrive by email within one
+        business day. See the <a href="https://eli-labz.com/refunds">refund policy</a> and
+        <a href="https://eli-labz.com/terms">terms</a>.</p>
+
+      <h3 class="bench-title">Machine Labor task packs</h3>
+      <p class="bench-sub">Pay only for work that gets done. A task counts only when it finishes and passes its
+        check, so failed or unchecked runs cost you nothing.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Starter</h3>
+          <div class="kpi-value">$199<span class="arrow"> one time</span></div>
+          <p class="tagline">Try Machine Labor on one recurring workflow. $1.99 per completed task.</p>
+          <ul class="plain">
+            <li>100 completed tasks</li>
+            <li>1 workflow set up with you</li>
+            <li>A record for every task</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn" href="https://eli-labz.com/digital-labor#pricing" data-tier="pack-starter" data-action="buy">Buy Starter</a>
+        </div>
+        <div class="card plan featured">
+          <h3>Growth</h3>
+          <div class="kpi-value">$799<span class="arrow"> one time</span></div>
+          <p class="tagline">For a team that runs the same work every week. $1.60 per completed task.</p>
+          <ul class="plain">
+            <li>500 completed tasks</li>
+            <li>Up to 3 workflows</li>
+            <li>A record for every task</li>
+            <li>Weekly results summary</li>
+          </ul>
+          <a class="btn" href="https://eli-labz.com/digital-labor#pricing" data-tier="pack-growth" data-action="buy">Buy Growth</a>
+        </div>
+        <div class="card plan">
+          <h3>Scale</h3>
+          <div class="kpi-value">$2,499<span class="arrow"> one time</span></div>
+          <p class="tagline">For operations that run high volume every day. $1.25 per completed task.</p>
+          <ul class="plain">
+            <li>2,000 completed tasks</li>
+            <li>Up to 10 workflows</li>
+            <li>A record for every task</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn" href="https://eli-labz.com/digital-labor#pricing" data-tier="pack-scale" data-action="buy">Buy Scale</a>
+        </div>
+      </div>
+      <p class="bench-note">After you buy, we email you within one business day to set up your workflow. Each task
+        comes with a record of what was done and how it was checked. Prices in USD.</p>
+
+      <h3 class="bench-title">For teams and businesses: by quote and invoice</h3>
+      <div class="plans">
+        <div class="card plan">
           <h3>Team</h3>
           <div class="kpi-value">$59<span class="arrow"> / seat / month</span></div>
           <p>Billed yearly, 3 seats or more. Shared approval policies, audit-log export, priority support. 5% off at 25 seats or more.</p>
+          <a class="btn ghost" style="margin:16px 0 0" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20Team%20quote" data-tier="team" data-action="quote">Ask for a Team quote</a>
         </div>
-        <div class="card">
+        <div class="card plan">
           <h3>Enterprise / PMO</h3>
           <div class="kpi-value">From $25,000<span class="arrow"> / year</span></div>
           <p>Up to 50 seats, then $450 per extra seat a year. Deployment help, onboarding of one defined job, support levels, security review pack.</p>
+          <a class="btn ghost" style="margin:16px 0 0" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20Enterprise" data-tier="enterprise" data-action="quote">Ask about Enterprise</a>
         </div>
-        <div class="card">
+        <div class="card plan">
           <h3>Paid pilot</h3>
           <div class="kpi-value">$7,500<span class="arrow"> / 90 days</span></div>
           <p>One of your jobs, measured against your own baseline in shadow and then supervised mode. The fee is credited to a first-year Enterprise order.</p>
+          <a class="btn ghost" style="margin:16px 0 0" href="mailto:dmesa@e-l-i.net?subject=E.L.I%20paid%20pilot" data-tier="paid-pilot" data-action="quote">Ask about a paid pilot</a>
         </div>
       </div>
-      <p class="bench-note">Prepaying two years takes 5% off and three years takes 10% off. Renewal prices rise by no more than 7% a year.
+      <p class="bench-note">Team, Enterprise and pilot prices exclude sales tax. A seat is one named user, on up to two PCs.
+        Prepaying two years takes 5% off and three years takes 10% off. Renewal prices rise by no more than 7% a year.
         E.L.I runs on your PCs, so you also need your own licences for the apps it works in.</p>
 
+      <!-- NOTE: ELI_Product_Datasheet.pdf and ELI_Price_List_2026-12.xlsx were built with Personal $12 / Professional $39
+           (C:/_eli_tools/commercial build_a.py, build_xlsx.py). Regenerate them with the eli-labz.com prices before publishing. -->
       <h3 class="bench-title">Documents for buyers</h3>
       <ul class="plain">
         <li><a href="commercial/ELI_Product_Datasheet.pdf">Product datasheet</a> (PDF, 2 pages)</li>
