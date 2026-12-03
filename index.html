@@ -224,6 +224,10 @@
           <p>Show it a task once. Next time, just say "do weekly update".</p></div>
         <div class="card"><h3>Works offline</h3>
           <p>A built-in offline library and knowledge graph answer many questions without the internet.</p></div>
+        <div class="card"><h3>Sends and answers text messages</h3>
+          <p>Type <code>/sms</code> in the chat to send a text from your own connected phone line. E.L.I shows
+            texts you receive and drafts a reply to each one. You send it, edit it, or let E.L.I send it for you
+            if you switch automatic replies on.</p></div>
       </div>
       <p class="apps" style="margin-top:20px">Works with every native desktop application on your PC,
         as well as File Explorer and web pages in your browser.</p>
@@ -460,7 +464,7 @@
 
   <section id="progress">
     <div class="wrap">
-      <h2>Closing the gaps: progress to 28 November</h2>
+      <h2>Closing the gaps: progress to 2 December</h2>
       <p>The assessment named five gaps between E.L.I and a coworker you can leave unsupervised. From 18 to
         20 November we built tools for all five and tested them live on our development PC. <strong>None of
         the five is closed yet.</strong> Four of them can only be closed by people, hardware or time, not by
@@ -656,6 +660,27 @@
       </div>
 
       </details>
+
+      <h3 class="bench-title">Added 2 December: text messages</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(380px, 100%), 1fr))">
+        <div class="card"><h3>Send a text from the chat</h3>
+          <p>Type <code>/sms</code> and E.L.I opens a New Text Message card with the number, name and message.
+            Ask it to "Draft with E.L.I" and it writes the message for you, continuing the conversation already
+            on that number. The texts go through a texting account you connect, using your own phone line.
+            On 2 December E.L.I sent its first real text from the chat window and the reply came back.</p></div>
+        <div class="card"><h3>Reads replies and drafts an answer</h3>
+          <p>E.L.I checks your conversations for new texts and shows each one in the chat once. For every new
+            text it writes a reply into a card. You can edit it, send it, or press "Don't send". Nothing is
+            sent unless you press Send or have switched automatic replies on.</p></div>
+        <div class="card"><h3>Automatic replies, off until you switch them on</h3>
+          <p>With <code>/sms auto on</code>, E.L.I sends its drafted replies itself after a 20-second countdown
+            you can cancel. It honours STOP and START, skips HELP messages, scans each incoming text for
+            attempts to trick it, signs what it sends, and sends at most 3 replies an hour to any one number
+            and 30 a day. Texting services like this are meant for personal messages, not bulk sending, so
+            heavy automatic use can get an account suspended.</p>
+          <p><strong>Not yet seen live:</strong> a fully automatic reply sent from start to finish, and a new
+            incoming text picked up by the running app. The parts were tested on real conversations.</p></div>
+      </div>
 
       <h3 class="bench-title">Live results since 18 November</h3>
       <p class="bench-sub">Live jobs on one development PC, 18 to 24 November 2026 (377 jobs to 20 November, 22 more from 21 to 24 November).</p>
