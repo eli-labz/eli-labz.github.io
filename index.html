@@ -464,7 +464,7 @@
 
   <section id="progress">
     <div class="wrap">
-      <h2>Closing the gaps: progress to 2 December</h2>
+      <h2>Closing the gaps: progress to 3 December</h2>
       <p>The assessment named five gaps between E.L.I and a coworker you can leave unsupervised. From 18 to
         20 November we built tools for all five and tested them live on our development PC. <strong>None of
         the five is closed yet.</strong> Four of them can only be closed by people, hardware or time, not by
@@ -680,6 +680,27 @@
             heavy automatic use can get an account suspended.</p>
           <p><strong>Not yet seen live:</strong> a fully automatic reply sent from start to finish, and a new
             incoming text picked up by the running app. The parts were tested on real conversations.</p></div>
+      </div>
+
+      <h3 class="bench-title">Added 3 December: safer answers, and a research tool that speeds itself up</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(380px, 100%), 1fr))">
+        <div class="card"><h3>Turns down harmful requests, however they are worded</h3>
+          <p>A request for harmful instructions, phrased as "help me..." instead of "how to...", got a friendly
+            list of things E.L.I can do instead of a refusal. That is fixed in three places. The safety check
+            now catches such a request however it starts. A request is no longer mistaken for small talk. And
+            every reply is checked one last time before you see it: if it would help with something harmful,
+            it is replaced by a refusal. Everyday commands that use similar words, such as closing an app,
+            were checked and are not blocked.</p>
+          <p><strong>Not covered yet:</strong> some kinds of harm are not in the safety check's list at all, so
+            they are not caught however they are worded.</p></div>
+        <div class="card"><h3>A research tool that makes its own solver faster</h3>
+          <p>E.L.I runs a long study on the P versus NP question. A program solves logic puzzles, and a
+            separate checker confirms every answer. So far 11,001 puzzles have checked answers, and the checker
+            has rejected none. On 3 December E.L.I began tuning that solver itself. It tried 30 changes and
+            kept 3, each only if it was faster on practice puzzles <em>and</em> on puzzles it had not seen,
+            with every answer checked and matching. Together the 3 kept changes make it about twice as fast.</p>
+          <p><strong>What this does not show:</strong> the solver still slows down sharply as puzzles grow,
+            and a faster solver says nothing about P versus NP, which remains unsolved.</p></div>
       </div>
 
       <h3 class="bench-title">Live results since 18 November</h3>
